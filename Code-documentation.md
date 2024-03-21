@@ -1,6 +1,6 @@
-### game.py
+## game.py
 
-#### class Game
+### class Game
 The main engine class. Ticks the game, contains scene logic and game objects, loads and saves, etc.
 
 Functions
@@ -20,21 +20,21 @@ Variables
 - `runBuiltInEvents` Determines if the built in engine events should run. It is True by default and it should be left True.
 - `renderLayers` Up to which layer should be rendered. Game objects in higher levels are drawn on top of lower levels if rendered. Leave alone if not using layers.
 
-#### class Event
+### class Event
 Event class. Only Event class objects and pygame events shold go into `game.Game.eventQueue`
 
 `def __init__(t, data)`
 - t: Type of the event. Can be any data type, but built-in engine events use string. Should not conflict with pygame event types.
 - data: Any data that's needed for the event.
 
-#### class SaveObject
+### class SaveObject
 Class that contains data to be saved about a game object.
 
 `def __init__(obj, **data)`
 - obj: Should be the class the game object is. This will be used to reconstruct the game object upon loading
 - **data: Arbitrary amount of keyword arguments. This data will be passed into `game.GameObject.load()` as the `data` argument as a dictionary.
 
-#### class GameObject
+### class GameObject
 Base game object class. Use as the parent of any custom game objects.
 
 Functions
@@ -47,7 +47,7 @@ Variables
 - `id` The id of the game object given to it by the `game.Game` object.
 - `layer` What user defined layer should the object be drawn at. Game objects at higher levels are drawn on top of lower levels. Leave as 1 if not using layers.
 
-### render
+## render.py
 
 #### class RenderObject
 A drawable object used by `render.Render` to draw images onto the screen.
@@ -63,7 +63,7 @@ Variables
 - `fpf` Integer. How many frames needs to pass before the animation frame to step. Used to animate on twos, threes, and beyond.
 - `loop` Boolean that shows if the animation should loop or not.
 
-### io
+## io.py
 
 `SIZE` Int, the size multiplier of all resolutions. 
 `PATH` String, path of the folder containing resources and saves
