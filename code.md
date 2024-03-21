@@ -1,3 +1,5 @@
+### game.py
+
 #### class Game
 The main engine class. Ticks the game, contains scene logic and game objects, loads and saves, etc.
 
@@ -44,3 +46,32 @@ Functions
 Variables
 - `id` The id of the game object given to it by the `game.Game` object.
 - `layer` What user defined layer should the object be drawn at. Game objects at higher levels are drawn on top of lower levels. Leave as 1 if not using layers.
+
+### render
+
+#### class RenderObject
+A drawable object used by `render.Render` to draw images onto the screen.
+
+Functions
+- `__init__(textures, pos = (0, 0), fpf = 1, loop = False) -> RenderObject` This object takes too many variables to explain in this line. See the variables section.
+- `setAnimation(animation) -> void` Sets the current playing animation of the object.
+- `render() -> Tuple` Returns a tuple of two values, a pygame surface and a coordinate for the surface to be drawn at. Used by `render.Render`
+
+Variables
+- `texture` 3D list. [animation number][frame number] returns (surface, (dx, dy)). 
+- `pos` Coordinates for the object to be drawn. Gets automatically corrected for screen scale and temporarily manipulated by the animation. See `io.getTexture()`
+- `fpf` Integer. How many frames needs to pass before the animation frame to step. Used to animate on twos, threes, and beyond.
+- `loop` Boolean that shows if the animation should loop or not.
+
+### io
+
+`SIZE` Int, the size multiplier of all resolutions. 
+`PATH` String, path of the folder containing resources and saves
+
+`def getRes() -> Tuple` Returns the resolution
+`def getPicture(name) -> String` Returns the adress of a texture/image. returns "missing.png" if texture can't be found.
+`def getPygameSurface(adress) -> pygame.Surface` Creates a pygame surface from the adress of an image and sizes it up depending on `io.SIZE`
+`def getTexture(name) -> 2D List` Gets a singular animation for `render.RenderObject`. Make a list of these animations before passing through to `render.RenderObject`
+`def loadScene(path) -> list` Loads a list of `game.SaveObject`s from the file located scenes/`path`.bin, and returns it. See `game.Game.loadScene()` 
+`def saveScene(path, scene) -> None` Saves the `scene` object as a binary file at scenes/`path`.bin. See `game.Game.saveScene()`
+
