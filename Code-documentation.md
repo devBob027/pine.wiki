@@ -67,7 +67,7 @@ Variables
 
 - `SIZE` Int, the size multiplier of all resolutions. 
 - `PATH` String, path of the folder containing resources and saves
----
+
 - `def getSound(name) -> pygame.mixer.Sound()` Loads and returns a pygame sound. Automatically caches new sounds.
 - `def getRes() -> Tuple` Returns the resolution
 - `def getPicture(name) -> String` Returns the adress of a texture/image. returns "missing.png" if texture can't be found.
