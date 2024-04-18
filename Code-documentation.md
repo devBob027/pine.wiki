@@ -73,7 +73,7 @@ Variables
 - `def getPicture(name) -> String` Returns the address of a texture/image. returns "missing.png" if texture can't be found.
 - `def getPygameSurface(adress) -> pygame.Surface` Creates a pygame surface from the address of an image and sizes it up depending on `io.SIZE`
 - `def getTexture(name) -> 2D List` Gets a singular animation for `render.RenderObject`. Make a list of these animations before passing through to `render.RenderObject`
-- `def getSpritesheet(name) -> 3D List` Gets a list of animations for `render.RenderObject`. Like `io.getTexture()`. 
+- `def getSpritesheet(name) -> 3D List` Gets a singular animation for `render.RenderObject`. Like `io.getTexture()`, but keep in mind that instead of passing in `name.png`, you need to pass in `name.png/X...X/Y...Y` where the Xs stand for the resolution of each sprite and Ys stand for which asset the user wants out of the sprite sheet reading left to right, top to bottom.
 - `def loadScene(path) -> list` Loads a list of `game.SaveObject`s from the file located scenes/`path`.bin, and returns it. See `game.Game.loadScene()` 
 - `def saveScene(path, scene) -> None` Saves the `scene` object as a binary file at scenes/`path`.bin. See `game.Game.saveScene()`
 
